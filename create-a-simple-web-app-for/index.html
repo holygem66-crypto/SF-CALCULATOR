@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#08264a" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Stowage SF" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Bulk Carrier Stowage Factor Calculator</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" href="assets/icon-192.png" />
+    <link rel="apple-touch-icon" href="assets/icon-192.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="calculator" aria-labelledby="app-title">
+        <header class="masthead">
+          <div>
+            <p class="eyebrow">Bulk Carrier Chief Officer Tool</p>
+            <h1 id="app-title">Ullage to Stowage Factor</h1>
+          </div>
+          <div class="badge">CU.FT/MT</div>
+        </header>
+
+        <form id="stowage-form">
+          <section class="section-band" aria-labelledby="ullage-title">
+            <div class="section-heading">
+              <div>
+                <p class="section-kicker">ส่วนที่ 1</p>
+                <h2 id="ullage-title">Ullage Measurement 9 จุด</h2>
+              </div>
+              <p>กรอกค่า Ullage เป็นเมตรตามตำแหน่งบนฝาระวางสินค้า</p>
+            </div>
+
+            <div class="hatch-plan" role="group" aria-label="Top view hatch ullage input grid">
+              <div class="hatch-label top">Forward</div>
+              <div class="hatch-label side">Port</div>
+              <div class="hatch-label side right">Starboard</div>
+
+              <label class="ullage-point">
+                <span>FWD P</span>
+                <input id="fwd-p" data-ullage type="number" min="0" step="0.01" inputmode="decimal" placeholder="6.47" required />
+              </label>
+              <label class="ullage-point">
+                <span>FWD C</span>
+                <input id="fwd-c" data-ullage type="number" min="0" step="0.01" inputmode="decimal" placeholder="3.62" required />
+              </label>
+              <label class="ullage-point">
+                <span>FWD S</span>
+                <input id="fwd-s" data-ullage type="number" min="0" step="0.01" inputmode="decimal" placeholder="8.37" required />
+              </label>
+
+              <label class="ullage-point midship">
+                <span>MID P</span>
+                <input id="mid-p" data-ullage data-midship type="number" min="0" step="0.01" inputmode="decimal" placeholder="10.32" required />
+              </label>
+              <label class="ullage-point midship">
+                <span>MID C</span>
+                <input id="mid-c" data-ullage data-midship type="number" min="0" step="0.01" inputmode="decimal" placeholder="9.06" required />
+              </label>
+              <label class="ullage-point midship">
+                <span>MID S</span>
+                <input id="mid-s" data-ullage data-midship type="number" min="0" step="0.01" inputmode="decimal" placeholder="11.58" required />
+              </label>
+
+              <label class="ullage-point">
+                <span>AFT P</span>
+                <input id="aft-p" data-ullage type="number" min="0" step="0.01" inputmode="decimal" placeholder="14.19" required />
+              </label>
+              <label class="ullage-point">
+                <span>AFT C</span>
+                <input id="aft-c" data-ullage type="number" min="0" step="0.01" inputmode="decimal" placeholder="11.26" required />
+              </label>
+              <label class="ullage-point">
+                <span>AFT S</span>
+                <input id="aft-s" data-ullage type="number" min="0" step="0.01" inputmode="decimal" placeholder="12.70" required />
+              </label>
+
+              <div class="hatch-label bottom">Aft</div>
+            </div>
+          </section>
+
+          <section class="section-band ship-data" aria-labelledby="ship-data-title">
+            <div class="section-heading">
+              <div>
+                <p class="section-kicker">ส่วนที่ 2</p>
+                <h2 id="ship-data-title">ข้อมูลระวางและสินค้า</h2>
+              </div>
+              <p>ใช้หาความสูงสินค้า, % Filled, Volume และ Stowage Factor</p>
+            </div>
+
+            <div class="data-grid">
+              <label class="field">
+                <span>Hold capacity 100%</span>
+                <div class="control">
+                  <input id="hold-capacity" type="number" min="0" step="0.01" inputmode="decimal" placeholder="519477" required />
+                  <small>CU.FT</small>
+                </div>
+              </label>
+
+              <label class="field">
+                <span>Cargo weight</span>
+                <div class="control">
+                  <input id="cargo-weight" type="number" min="0" step="0.001" inputmode="decimal" placeholder="5000" required />
+                  <small>MT</small>
+                </div>
+              </label>
+
+              <label class="field">
+                <span>Hold depth</span>
+                <div class="control">
+                  <input id="hold-depth" type="number" min="0" step="0.01" inputmode="decimal" placeholder="16.86" required />
+                  <small>m</small>
+                </div>
+              </label>
+
+              <label class="field">
+                <span>Mid ship correction</span>
+                <div class="control">
+                  <input id="midship-correction" type="number" min="0" step="0.01" inputmode="decimal" value="0.90" required />
+                  <small>m/point</small>
+                </div>
+              </label>
+            </div>
+
+            <div class="actions">
+              <button class="secondary" type="button" id="load-example">ใส่ค่าตัวอย่าง</button>
+              <button class="secondary" type="reset">Clear</button>
+              <button class="primary" type="submit">Calculate SF</button>
+            </div>
+          </section>
+        </form>
+
+        <section class="results" aria-live="polite">
+          <div class="result-panel">
+            <span>Avg. Ullage corrected</span>
+            <strong id="avg-ullage-output">--</strong>
+            <small>m</small>
+          </div>
+          <div class="result-panel">
+            <span>Cargo Height</span>
+            <strong id="cargo-height-output">--</strong>
+            <small>m</small>
+          </div>
+          <div class="result-panel">
+            <span>% Filled</span>
+            <strong id="filled-output">--</strong>
+            <small>%</small>
+          </div>
+          <div class="result-panel">
+            <span>Cargo Volume</span>
+            <strong id="volume-output">--</strong>
+            <small>CU.FT</small>
+          </div>
+          <div class="result-panel accent">
+            <span>Stowage Factor</span>
+            <strong id="sf-output">--</strong>
+            <small>CU.FT/MT</small>
+          </div>
+        </section>
+
+        <section class="summary-band" aria-labelledby="summary-title">
+          <h2 id="summary-title">Calculation Summary</h2>
+          <dl class="summary-list">
+            <div><dt>Raw ullage total</dt><dd id="raw-total-output">--</dd></div>
+            <div><dt>Mid ship deduction</dt><dd id="deduction-output">--</dd></div>
+            <div><dt>Corrected ullage total</dt><dd id="corrected-total-output">--</dd></div>
+            <div><dt>Formula</dt><dd id="formula-output">รอข้อมูลสำหรับคำนวณ</dd></div>
+          </dl>
+        </section>
+
+        <p class="status" id="status-message">กรอกค่า Ullage 9 จุด และข้อมูลระวางเพื่อคำนวณ Stowage Factor</p>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
